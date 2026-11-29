@@ -8,25 +8,25 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#24304a; --mute:#6b7489; --bg:#fbf7f0; --card:#fff; --line:#ece4d6;
-  --e:#e0a100;  /* 國小 */
-  --j:#2f8fb8;  /* 國中 */
-  --s:#2a9d6e;  /* 高中 */
+  --ink:#24304a; --mute:#6b7489; --bg:#eef7f3; --card:#fff; --line:#d6ebe2;
+  --e:#e8704f;  /* 國小 */
+  --j:#3d86b8;  /* 國中 */
+  --s:#22966f;  /* 高中 */
   --g:#a03cc8;  /* 學測 */
   --c:#e0457b;  /* 社群圖卡 */
-  --t:#d9574d;  /* 教師工具 */
+  --t:#c4920c;  /* 教師工具 */
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:18px}
 .en{font-family:"Baloo 2","Noto Sans TC",sans-serif}
 
 /* hero */
-.hero{position:relative;overflow:hidden;background:#fbf3e4;border-bottom:1px solid #efe2c8;padding:56px 24px 70px}
+.hero{position:relative;overflow:hidden;background:#dff1ea;border-bottom:1px solid #c8e5d9;padding:56px 24px 70px}
 .hero .in{max-width:1240px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:70px}
-.hero small{font-size:1rem;letter-spacing:6px;color:#a08a64;font-weight:700}
-.hero h1{margin:6px 0 0;font-size:clamp(1.5rem,7.2vw,3.9rem);font-weight:900;color:#1d1d1f;line-height:1.2}
+.hero small{font-size:1rem;letter-spacing:6px;color:#5f8a7d;font-weight:700}
+.hero h1{margin:6px 0 0;font-size:clamp(1.5rem,7.2vw,3.9rem);font-weight:900;color:#1f3b34;line-height:1.2}
 .hero h1 .en,.hero h1 .hl{white-space:nowrap}
-.hero h1 .hl{background:linear-gradient(transparent 62%,#ffd23f 62%);padding:0 2px}
+.hero h1 .hl{background:linear-gradient(transparent 62%,#ffd6a5 62%);padding:0 2px}
 .hero p{margin:10px 0 0;font-size:clamp(1rem,2.2vw,1.3rem);color:#555}
 .sq{display:grid;grid-template-columns:repeat(3,48px);gap:14px;flex-shrink:0}
 .sq i{width:48px;height:48px;border-radius:13px;display:block;box-shadow:0 4px 10px rgba(0,0,0,.08)}
@@ -35,12 +35,12 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",s
 main{max-width:1240px;margin:-34px auto 0;padding:0 18px 60px;position:relative}
 
 /* toolbar */
-.bar{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(60,40,10,.08);padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bar{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(20,60,45,.08);padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
-.chip{border:0;border-radius:999px;padding:10px 20px;font:inherit;font-size:1.05rem;font-weight:700;background:#f3ede2;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip{border:0;border-radius:999px;padding:10px 20px;font:inherit;font-size:1.05rem;font-weight:700;background:#e3f1eb;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
 .chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
 .chip.on{background:var(--ink);color:#fff}
-.search{flex:0 1 300px;display:flex;align-items:center;gap:8px;background:#f6f1e8;border-radius:999px;padding:0 16px}
+.search{flex:0 1 300px;display:flex;align-items:center;gap:8px;background:#eaf5f0;border-radius:999px;padding:0 16px}
 .search input{border:0;background:transparent;font:inherit;font-size:1.05rem;padding:11px 0;width:100%;outline:none;color:var(--ink)}
 
 /* sections */
@@ -51,8 +51,8 @@ main{max-width:1240px;margin:-34px auto 0;padding:0 18px 60px;position:relative}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
 
 /* card */
-.card{position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 8px 22px rgba(60,40,10,.06);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
-.card:hover{transform:translateY(-4px);box-shadow:0 2px 0 var(--line),0 16px 30px rgba(60,40,10,.12)}
+.card{position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 8px 22px rgba(20,60,45,.06);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 0 var(--line),0 16px 30px rgba(20,60,45,.12)}
 .card:active{transform:scale(.98)}
 .cover{height:132px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .cover .ic{font-size:4.2rem;filter:drop-shadow(0 6px 6px rgba(0,0,0,.15));z-index:1}
@@ -61,18 +61,18 @@ main{max-width:1240px;margin:-34px auto 0;padding:0 18px 60px;position:relative}
 .body h3{margin:0;font-size:1.3rem;line-height:1.35}
 .body p{margin:0;color:var(--mute);font-size:.98rem;line-height:1.5;flex:1}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.meta span{font-size:.82rem;font-weight:700;border-radius:8px;padding:2px 9px;background:#f3ede2;color:var(--mute)}
+.meta span{font-size:.82rem;font-weight:700;border-radius:8px;padding:2px 9px;background:#e3f1eb;color:var(--mute)}
 .meta span.lv{color:#fff}
 .go{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.05rem}
 .go b{border-radius:999px;padding:8px 18px;color:#fff}
 .soon{position:absolute;top:12px;left:12px;background:rgba(36,48,74,.85);color:#fff;font-size:.8rem;font-weight:700;border-radius:8px;padding:3px 10px;z-index:2}
-.card.ext{box-shadow:none;border:2px dashed #dccdb4}
-.card.ext:hover{box-shadow:0 12px 26px rgba(60,40,10,.10)}
-.meta span.x{background:#fff;border:1px solid #d6c7ad;color:#8a7556}
+.card.ext{box-shadow:none;border:2px dashed #b9dccd}
+.card.ext:hover{box-shadow:0 12px 26px rgba(20,60,45,.10)}
+.meta span.x{background:#fff;border:1px solid #b9dccd;color:#4f7d6f}
 .card.disabled{cursor:default;opacity:.75}
 .card.disabled:hover{transform:none}
 .empty{text-align:center;color:var(--mute);padding:40px 0;font-size:1.1rem}
-footer{text-align:center;color:#b0a58f;font-size:.9rem;padding:20px 0 30px}
+footer{text-align:center;color:#8fb3a6;font-size:.9rem;padding:20px 0 30px}
 @media (max-width:600px){.search{flex:1 1 100%}.chip{padding:8px 14px;font-size:.95rem}}
 </style>
 </head>
@@ -142,7 +142,7 @@ const PAGES = [
 
 ];
 
-const LV = { e:['國小','var(--e)','#ffe49a'], j:['國中','var(--j)','#bfe5f3'], s:['高中','var(--s)','#c5ecd9'], t:['教師工具','var(--t)','#fcd0cb'] };
+const LV = { e:['國小','var(--e)','#ffe0d6'], j:['國中','var(--j)','#d9ebf7'], s:['高中','var(--s)','#d3efe4'], t:['教師工具','var(--t)','#f7ecc8'] };
 // 之後要加回分類：在上面加 g:['學測・指考','var(--g)','#f5e9fb'] 或 c:['社群圖卡','var(--c)','#fde8ef']
 let filter='all';
 
