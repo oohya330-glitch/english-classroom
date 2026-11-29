@@ -9,12 +9,12 @@
 <style>
 :root{
   --ink:#24304a; --mute:#6b7489; --bg:#fbf7f0; --card:#fff; --line:#ece4d6;
-  --e:#f2711c;  /* 國小 */
-  --j:#2185d0;  /* 國中 */
-  --s:#21a35b;  /* 高中 */
+  --e:#FFB800;  /* 國小 */
+  --j:#00A8FF;  /* 國中 */
+  --s:#22C55E;  /* 高中 */
   --g:#a03cc8;  /* 學測 */
   --c:#e0457b;  /* 社群圖卡 */
-  --t:#a0763f;  /* 教師工具 */
+  --t:#FF2D87;  /* 教師工具 */
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:18px}
@@ -85,7 +85,7 @@ footer{text-align:center;color:#b0a58f;font-size:.9rem;padding:20px 0 30px}
       <h1><span class="en">Lulu Wu</span> <span class="hl">英文互動教室</span></h1>
       <p>點卡片，進入每一個互動練習網頁</p>
     </div>
-    <div class="sq"><i style="background:#f2711c"></i><i style="background:#2185d0"></i><i style="background:#21a35b"></i><i style="background:#ffd23f"></i><i style="background:#f0577b"></i><i style="background:#a03cc8"></i></div>
+    <div class="sq"><i style="background:#FFB800"></i><i style="background:#00A8FF"></i><i style="background:#22C55E"></i><i style="background:#ffd23f"></i><i style="background:#f0577b"></i><i style="background:#a03cc8"></i></div>
   </div>
 </header>
 
@@ -156,7 +156,7 @@ function card(p){
   const tag=has?'a':'div';
   return `<${tag} class="card ${has?'':'disabled'} ${p.ext?'ext':''}" ${has?`href="${p.url}" target="_blank" rel="noopener"`:''}>
     ${has?'':'<span class="soon">即將上線</span>'}
-    <div class="cover" style="background:linear-gradient(135deg,${l},${c})"><span class="ic">${p.icon}</span><span class="big">${p.big||''}</span></div>
+    <div class="cover" style="background:${c}"><span class="ic">${p.icon}</span><span class="big">${p.big||''}</span></div>
     <div class="body">
       <h3>${p.title}</h3><p>${p.desc}</p>
       <div class="meta"><span class="lv" style="background:${c}">${n}</span>${p.ext?'<span class="x">外部資源</span>':''}${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
