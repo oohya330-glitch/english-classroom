@@ -9,12 +9,12 @@
 <style>
 :root{
   --ink:#24304a; --mute:#6b7489; --bg:#fbf7f0; --card:#fff; --line:#ece4d6;
-  --e:#f2711c;  /* 國小 */
-  --j:#2185d0;  /* 國中 */
-  --s:#21a35b;  /* 高中 */
+  --e:#c97b4f;  /* 國小 */
+  --j:#5f8aa6;  /* 國中 */
+  --s:#6d9468;  /* 高中 */
   --g:#a03cc8;  /* 學測 */
   --c:#e0457b;  /* 社群圖卡 */
-  --t:#a0763f;  /* 教師工具 */
+  --t:#9a7b56;  /* 教師工具 */
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:18px}
@@ -56,7 +56,7 @@ main{max-width:1240px;margin:-34px auto 0;padding:0 18px 60px;position:relative}
 .card:active{transform:scale(.98)}
 .cover{height:132px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .cover .ic{font-size:4.2rem;filter:drop-shadow(0 6px 6px rgba(0,0,0,.15));z-index:1}
-.cover .big{position:absolute;right:-6px;bottom:-26px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:6.2rem;color:rgba(255,255,255,.28);line-height:1}
+.cover .big{position:absolute;right:-6px;bottom:-26px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:6.2rem;color:rgba(255,255,255,.6);line-height:1}
 .body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .body h3{margin:0;font-size:1.3rem;line-height:1.35}
 .body p{margin:0;color:var(--mute);font-size:.98rem;line-height:1.5;flex:1}
@@ -142,7 +142,7 @@ const PAGES = [
 
 ];
 
-const LV = { e:['國小','var(--e)','#fff1e6'], j:['國中','var(--j)','#e6f2fc'], s:['高中','var(--s)','#e5f7ec'], t:['教師工具','var(--t)','#f6ecdd'] };
+const LV = { e:['國小','var(--e)','#f1cdb3'], j:['國中','var(--j)','#c9dbe6'], s:['高中','var(--s)','#cfe0cc'], t:['教師工具','var(--t)','#e3d3bf'] };
 // 之後要加回分類：在上面加 g:['學測・指考','var(--g)','#f5e9fb'] 或 c:['社群圖卡','var(--c)','#fde8ef']
 let filter='all';
 
@@ -156,7 +156,7 @@ function card(p){
   const tag=has?'a':'div';
   return `<${tag} class="card ${has?'':'disabled'} ${p.ext?'ext':''}" ${has?`href="${p.url}" target="_blank" rel="noopener"`:''}>
     ${has?'':'<span class="soon">即將上線</span>'}
-    <div class="cover" style="background:linear-gradient(135deg,${l},${c})"><span class="ic">${p.icon}</span><span class="big">${p.big||''}</span></div>
+    <div class="cover" style="background:${l}"><span class="ic">${p.icon}</span><span class="big">${p.big||''}</span></div>
     <div class="body">
       <h3>${p.title}</h3><p>${p.desc}</p>
       <div class="meta"><span class="lv" style="background:${c}">${n}</span>${p.ext?'<span class="x">外部資源</span>':''}${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
