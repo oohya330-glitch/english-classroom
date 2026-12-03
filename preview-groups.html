@@ -173,7 +173,7 @@ const PAGES = [
 
 const LV = { e:['國小','var(--e)','#fff1e6'], j:['國中','var(--j)','#e6f2fc'], s:['高中','var(--s)','#e5f7ec'], n:['新聞英文','var(--n)','#e3ebf5'], t:['教師工具','var(--t)','#f6ecdd'] };
 // 之後要加回分類：在上面加 g:['學測・指考','var(--g)','#f5e9fb'] 或 c:['社群圖卡','var(--c)','#fde8ef']
-let cat=null, sub='全部', open={};
+let cat=null, sub='全部', openG={};
 /* 預覽用的暫定分組（之後可改成依課本或其他主題） */
 const GROUP={'B6 U4 Where Were You?':'句型與單字','Alphabet Challenge 字母挑戰':'字母發音','Fast Food Fun! 速食英文闖關':'句型與單字','Snack Time! 點心飲料英文闖關':'句型與單字','Where Were You Yesterday? 昨天在哪裡':'句型與單字',
  '關係代名詞（國中版）':'文法','關係代名詞省略 × 關係子句簡化':'文法','when / while':'文法','間接問句語序練習':'文法',
@@ -184,7 +184,7 @@ let lastCols=cols();addEventListener('resize',()=>{const c=cols();if(c!==lastCol
 const ICON={e:'🧒',j:'🎒',s:'🎓',n:'📰',t:'🧰'};
 document.getElementById('chips').innerHTML='<span style="font-weight:700;color:var(--mute);padding:0 6px">選一個分類，或直接搜尋 →</span>';
 document.getElementById('q').oninput=render;
-window.onhashchange=()=>{cat=location.hash.slice(1)||null;if(!LV[cat])cat=null;sub='全部';open={};window.scrollTo(0,0);render()};
+window.onhashchange=()=>{cat=location.hash.slice(1)||null;if(!LV[cat])cat=null;sub='全部';openG={};window.scrollTo(0,0);render()};
 function card(p){
   const [n,c]=LV[p.level], has=!!p.url, tag=has?'a':'div';
   return `<${tag} class="card ${has?'':'disabled'} ${p.ext?'ext':''}" ${has?`href="${p.url}" target="_blank" rel="noopener"`:''}>
@@ -212,8 +212,8 @@ function render(){
   const groups=[...new Set(all.map(grp))];
   const chipsH=['全部',...groups].map(t=>`<button class="${t===sub?'on':''}" style="${t===sub?'background:'+c:''}" onclick="sub='${t}';render()">${t}</button>`).join('');
   const show=sub==='全部'?groups:[sub], k=cols();
-  const body=show.map(g=>{const ps=all.filter(p=>grp(p)===g), full=open[g]||sub!=='全部', more=ps.length>k;
-    return `<div class="gsec"><h3>${g}<small>${ps.length} 個</small>${more&&sub==='全部'?`<button class="all" style="color:${c}" onclick="open['${g}']=!open['${g}'];render()">${open[g]?'收合 ↑':'看全部 →'}</button>`:''}</h3>
+  const body=show.map(g=>{const ps=all.filter(p=>grp(p)===g), full=openG[g]||sub!=='全部', more=ps.length>k;
+    return `<div class="gsec"><h3>${g}<small>${ps.length} 個</small>${more&&sub==='全部'?`<button class="all" style="color:${c}" onclick="openG['${g}']=!openG['${g}'];render()">${openG[g]?'收合 ↑':'看全部 →'}</button>`:''}</h3>
       <div class="grid">${(full?ps:ps.slice(0,k)).map(card).join('')}</div></div>`}).join('');
   L.innerHTML=`<button class="back" onclick="location.hash=''">← 回首頁</button>
    <section class="sec"><h2><span class="tag" style="background:${c}">${n}</span><small>${all.length} 個網頁</small></h2>
