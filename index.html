@@ -9,13 +9,13 @@
 <style>
 :root{
   --ink:#24304a; --mute:#6b7489; --bg:#fbf7f0; --card:#fff; --line:#ece4d6;
-  --e:#f2711c;  /* 國小 */
-  --j:#2185d0;  /* 國中 */
-  --s:#21a35b;  /* 高中 */
+  --e:#ebbb88;  /* 國小 */
+  --j:#7b8fef;  /* 國中 */
+  --s:#879b5f;  /* 高中 */
   --g:#a03cc8;  /* 學測 */
   --c:#e0457b;  /* 社群圖卡 */
-  --t:#a0763f;  /* 教師工具 */
-  --n:#1f3a5f;  /* 新聞英文 */
+  --t:#9b7fcf;  /* 教師工具 */
+  --n:#e07f7f;  /* 新聞英文 */
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:18px}
@@ -165,7 +165,7 @@ function card(p){
   const tag=has?'a':'div';
   return `<${tag} class="card ${has?'':'disabled'} ${p.ext?'ext':''}" ${has?`href="${p.url}" target="_blank" rel="noopener"`:''}>
     ${has?'':'<span class="soon">即將上線</span>'}
-    <div class="cover" style="background:linear-gradient(135deg,${l},${c})"><span class="ic">${p.icon}</span><span class="big">${p.big||''}</span></div>
+    <div class="cover" style="background:${c}"><span class="ic">${p.icon}</span><span class="big">${p.big||''}</span></div>
     <div class="body">
       <h3>${p.title}</h3><p>${p.desc}</p>
       <div class="meta"><span class="lv" style="background:${c}">${n}</span>${p.ext?'<span class="x">外部資源</span>':''}${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
