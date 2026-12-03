@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lulu Wu 英文互動教室</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#24304a; --mute:#6b7489; --bg:#fbf7f0; --card:#fff; --line:#ece4d6;
+  --e:#ffa273;  /* 國小 */
+  --j:#5bc0f0;  /* 國中 */
+  --s:#e07f7f;  /* 高中 */
+  --g:#a03cc8;  /* 學測 */
+  --c:#e0457b;  /* 社群圖卡 */
+  --t:#e3adb7;  /* 教師工具 */
+  --n:#879b5f;  /* 新聞英文 */
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;font-size:18px}
+.en{font-family:"Baloo 2","Noto Sans TC",sans-serif}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:#fbf3e4;border-bottom:1px solid #efe2c8;padding:56px 24px 70px}
+.hero .in{max-width:1240px;margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:center;gap:70px}
+.hero small{font-size:1rem;letter-spacing:6px;color:#a08a64;font-weight:700}
+.hero h1{margin:6px 0 0;font-size:clamp(1.5rem,7.2vw,3.9rem);font-weight:900;color:#1d1d1f;line-height:1.2}
+.hero h1 .en,.hero h1 .hl{white-space:nowrap}
+.hero h1 .hl{background:linear-gradient(transparent 62%,#ffd23f 62%);padding:0 2px}
+.hero p{margin:10px 0 0;font-size:clamp(1rem,2.2vw,1.3rem);color:#555}
+.sq{display:grid;grid-template-columns:repeat(3,48px);gap:14px;flex-shrink:0}
+.sq i{width:48px;height:48px;border-radius:13px;display:block;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+@media (max-width:760px){.sq{display:none}.hero{padding:40px 16px 60px}}
+
+main{max-width:1240px;margin:-34px auto 0;padding:0 18px 60px;position:relative}
+
+/* toolbar */
+.bar{background:#fff;border-radius:22px;box-shadow:0 8px 24px rgba(60,40,10,.08);padding:14px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;flex:1}
+.chip{border:0;border-radius:999px;padding:10px 20px;font:inherit;font-size:1.05rem;font-weight:700;background:#f3ede2;color:var(--ink);cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.chip.on{background:var(--ink);color:#fff}
+.search{flex:0 1 300px;display:flex;align-items:center;gap:8px;background:#f6f1e8;border-radius:999px;padding:0 16px}
+.search input{border:0;background:transparent;font:inherit;font-size:1.05rem;padding:11px 0;width:100%;outline:none;color:var(--ink)}
+
+/* sections */
+.sec{margin-top:30px}
+.sec h2{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:1.5rem}
+.sec h2 .tag{color:#fff;border-radius:10px;padding:2px 12px;font-size:1rem}
+.sec h2 small{color:var(--mute);font-weight:500;font-size:1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+
+/* card */
+.card{position:relative;background:var(--card);border-radius:22px;overflow:hidden;box-shadow:0 2px 0 var(--line),0 8px 22px rgba(60,40,10,.06);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-4px);box-shadow:0 2px 0 var(--line),0 16px 30px rgba(60,40,10,.12)}
+.card:active{transform:scale(.98)}
+.cover{height:132px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.cover .ic{font-size:4.2rem;filter:drop-shadow(0 6px 6px rgba(0,0,0,.15));z-index:1}
+.cover .big{position:absolute;right:-6px;bottom:-26px;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:6.2rem;color:rgba(255,255,255,.28);line-height:1}
+.body{padding:14px 18px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.body h3{margin:0;font-size:1.3rem;line-height:1.35}
+.body p{margin:0;color:var(--mute);font-size:.98rem;line-height:1.5;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.meta span{font-size:.82rem;font-weight:700;border-radius:8px;padding:2px 9px;background:#f3ede2;color:var(--mute)}
+.meta span.lv{color:#fff}
+.go{margin-top:10px;display:flex;justify-content:space-between;align-items:center;font-weight:800;font-size:1.05rem}
+.go b{border-radius:999px;padding:8px 18px;color:#fff}
+.soon{position:absolute;top:12px;left:12px;background:rgba(36,48,74,.85);color:#fff;font-size:.8rem;font-weight:700;border-radius:8px;padding:3px 10px;z-index:2}
+.card.ext{box-shadow:none;border:2px dashed #dccdb4}
+.card.ext:hover{box-shadow:0 12px 26px rgba(60,40,10,.10)}
+.meta span.x{background:#fff;border:1px solid #d6c7ad;color:#8a7556}
+.card.disabled{cursor:default;opacity:.75}
+.card.disabled:hover{transform:none}
+.empty{text-align:center;color:var(--mute);padding:40px 0;font-size:1.1rem}
+.row{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 18px;margin:0 -4px;scrollbar-width:thin}
+.row .card{flex:0 0 300px;scroll-snap-align:start}
+.sec h2 .more{margin-left:auto;display:flex;gap:8px}
+.sec h2 .more button{border:0;background:#fff;box-shadow:0 2px 8px rgba(60,40,10,.12);width:40px;height:40px;border-radius:50%;font-size:1.2rem;cursor:pointer;color:var(--ink)}
+.sec h2 .hint{margin-left:auto;color:var(--mute);font-size:.9rem;font-weight:500}
+@media (max-width:600px){.row .card{flex-basis:78vw}.sec h2 .more{display:none}}
+@media (min-width:601px){.sec h2 .hint{display:none}}
+footer{text-align:center;color:#b0a58f;font-size:.9rem;padding:20px 0 30px}
+@media (max-width:600px){.search{flex:1 1 100%}.chip{padding:8px 14px;font-size:.95rem}}
+</style>
+</head>
+<body>
+<div style="background:#24304a;color:#fff;text-align:center;font-size:.95rem;padding:8px">預覽版：3 每個分類橫向滑動 ｜ <a href="./" style="color:#ffd23f">回正式首頁</a></div>
+
+<header class="hero">
+  <div class="in">
+    <div>
+      <small>ENGLISH · INTERACTIVE</small>
+      <h1><span class="en">Lulu Wu</span> <span class="hl">英文互動教室</span></h1>
+      <p>點卡片，進入每一個互動練習網頁</p>
+    </div>
+    <div class="sq"><i style="background:#f2711c"></i><i style="background:#2185d0"></i><i style="background:#21a35b"></i><i style="background:#ffd23f"></i><i style="background:#f0577b"></i><i style="background:#a03cc8"></i></div>
+  </div>
+</header>
+
+<main>
+  <div class="bar">
+    <div class="chips" id="chips"></div>
+    <label class="search">🔍 <input id="q" type="search" placeholder="搜尋：關係代名詞、Unit 4…"></label>
+  </div>
+  <div id="list"></div>
+</main>
+<footer>© Lulu Wu</footer>
+
+<script>
+/* ================================================================
+   ★ 新增網頁：在 PAGES 裡加一筆就好 ★
+   level：'e' 國小、'j' 國中、's' 高中、'n' 新聞英文、't' 教師工具、'g' 學測・指考、'c' 社群圖卡
+   ext  ：別人做的網站填 ext:true，卡片會顯示「外部資源」標籤（只放名稱，desc 留空、tags 留 []）
+   site ：選填，連到社群平台時填 'Threads'、'Instagram'、'Facebook'，按鈕會顯示「到 Threads 看 →」
+   url  ：網頁連結（還沒有連結就留空 ''，卡片會顯示「即將上線」）
+   icon ：卡片圖示（emoji）
+   big  ：卡片右下角的大字（可留空）
+   ================================================================ */
+const PAGES = [
+  /* 社群圖卡範例：
+  { level:'c', title:'學測詞彙題 106', desc:'106 學測詞彙題圖卡，每題附選項中文與實用片語。', tags:['學測','詞彙題','106'], icon:'🃏', big:'106', site:'Threads', url:'https://www.threads.net/…' },
+  */
+  { level:'e', title:'B6 U4 Where Were You?', desc:'地點單字 × 介系詞 in / on / at：圖解、比較、Yes/No 與 Where 問句看圖回答。',
+    tags:['Come to Live','介系詞','地點'], icon:'🏖️', big:'U4', url:'https://claude.ai/artifact/9hfbB1HexatL4ZZrAp4TyY' },
+
+  { level:'e', title:'Alphabet Challenge 字母挑戰', desc:'認識 26 個英文字母，挑戰字母的辨認與練習。',
+    tags:['字母','發音'], icon:'🔤', big:'ABC', url:'https://claude.ai/artifact/Udbk9VidmkbamWDcHqvpA5' },
+
+  { level:'e', title:'Fast Food Fun! 速食英文闖關', desc:'漢堡、薯條、飲料……用闖關方式學速食店的英文單字。',
+    tags:['單字','食物','闖關'], icon:'🍔', big:'Yum', url:'https://claude.ai/artifact/9Ms99cyjGAphay1XZ7jsWv' },
+
+  { level:'e', title:'Snack Time! 點心飲料英文闖關', desc:'點心飲料單字 × want some / don\'t want any、可數與不可數，What 與 Do / Does 問句看圖回答。',
+    tags:['單字','some / any','可數不可數'], icon:'🍪', big:'some', url:'https://claude.ai/artifact/7kdZ89hx9x5e9i6ag6CZE1' },
+
+  { level:'e', title:'Where Were You Yesterday? 昨天在哪裡', desc:'機場、遊樂園、市政府等 6 個地點 × was / were：Where 問句、Was / Were 問句看圖回答，含轉盤與拉霸機。',
+    tags:['地點','was / were','過去式'], icon:'🎡', big:'was', url:'https://claude.ai/artifact/A7ggSjgpDcxNrk6VvCMwn3' },
+
+  /* ── 外部資源（別人做的網站）── */
+  { level:'e', ext:true, title:'何嘉仁數位練習平台', desc:'', tags:[], icon:'📘', big:'Hess', url:'https://hessdigi.hess.com.tw/DigiLink/05' },
+
+  { level:'j', title:'關係代名詞（國中版）', desc:'who、which、that 的用法與練習。', tags:['文法','關係代名詞'], icon:'🔗', big:'who', url:'https://claude.ai/artifact/E4nUuDiDer9ffp2FahLKEw' },
+  { level:'j', title:'關係代名詞省略 × 關係子句簡化', desc:'看懂哪些關係代名詞可以省略，以及關係子句怎麼簡化。', tags:['文法','關係代名詞'], icon:'✂️', big:'that', url:'https://claude.ai/artifact/7y2vkmsi1qJCJNBDcbR8vB' },
+  { level:'j', title:'when / while', desc:'圖解兩個連接詞的差別，搭配重點整理與練習。', tags:['文法','連接詞'], icon:'⏱️', big:'when', url:'https://claude.ai/artifact/2m2D9mMjkwUGceJq3RkTzu' },
+  { level:'j', title:'間接問句語序練習', desc:'疑問詞當主詞要不要改語序？選擇、句子重組、判斷對錯一次練。', tags:['文法','間接問句'], icon:'❓', big:'who', url:'https://claude.ai/artifact/7Tvo1havs2uYXHJWU2JmBr' },
+
+  { level:'s', title:'Lulu 英文挑戰地圖', desc:'英文寫作互動練習與實用學習資源。', tags:['寫作','學習資源'], icon:'🗺️', big:'map', url:'https://oohya330-glitch.github.io/lulu-english-challenge-map/' },
+  { level:'s', title:'過去完成式', desc:'時間軸圖解 had + p.p.，重點與練習。', tags:['文法','時態'], icon:'🕰️', big:'had', url:'https://claude.ai/artifact/EHinzPRH9SJytsGAXsuCN5' },
+  { level:'s', title:'現在完成式 ＆ 現在完成進行式', desc:'時間軸圖解 have + p.p. 與 have been + V-ing，兩者比較、關鍵字與練習。', tags:['文法','時態'], icon:'⏳', big:'have', url:'https://claude.ai/artifact/QHZuRav3eXEGiitV1fW81Z' },
+
+  /* ── 新聞英文 ── */
+  { level:'n', title:'巴菲特辭世 Warren Buffett Dies at 96', desc:'「股神」巴菲特辭世新聞中英對照，加上 7 句巴菲特名言、重點單字、文法解析與練習題。',
+    tags:['新聞','中英對照','名言'], icon:'📈', big:'96', url:'https://claude.ai/artifact/8Gbkg4q3cmQ5o4FvT89Ee2' },
+  { level:'n', title:'Nvidia 恢復黃仁勳執行長職務', desc:'Nvidia 讓黃仁勳回任執行長的新聞中英對照，搭配重點單字、文法解析與練習題。',
+    tags:['新聞','中英對照','科技'], icon:'💻', big:'AI', url:'https://claude.ai/artifact/WBeqTBng4ZiTRLKL1hAdnB' },
+  { level:'n', title:'黃仁勳道歉信 單字發音表', desc:'〈A Message to Our Company〉全文逐句朗讀，點單字看 KK 音標與中文，附單字表。',
+    tags:['新聞','單字發音','全文朗讀'], icon:'✉️', big:'Sorry', url:'https://claude.ai/artifact/PN6ThaXUxpRJzjdjCC4FY3' },
+
+  { level:'t', ext:true, title:'班級儀表板', desc:'', tags:[], icon:'⏰', big:'', url:'https://ckj1022-art.github.io/classdashboard/' },
+  { level:'t', ext:true, title:'Duck English', desc:'', tags:[], icon:'🦆', big:'', url:'https://duckenglish.com' },
+
+];
+
+const LV = { e:['國小','var(--e)','#fff1e6'], j:['國中','var(--j)','#e6f2fc'], s:['高中','var(--s)','#e5f7ec'], n:['新聞英文','var(--n)','#e3ebf5'], t:['教師工具','var(--t)','#f6ecdd'] };
+// 之後要加回分類：在上面加 g:['學測・指考','var(--g)','#f5e9fb'] 或 c:['社群圖卡','var(--c)','#fde8ef']
+let filter='all';
+
+const chips=document.getElementById('chips');
+chips.innerHTML=`<button class="chip on" data-f="all">全部</button>`+Object.entries(LV).map(([k,[n,c]])=>`<button class="chip" data-f="${k}"><i style="background:${c}"></i>${n}</button>`).join('');
+chips.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{filter=b.dataset.f;chips.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x===b));render()});
+document.getElementById('q').oninput=render;
+
+function card(p){
+  const [n,c,l]=LV[p.level], has=!!p.url;
+  const tag=has?'a':'div';
+  return `<${tag} class="card ${has?'':'disabled'} ${p.ext?'ext':''}" ${has?`href="${p.url}" target="_blank" rel="noopener"`:''}>
+    ${has?'':'<span class="soon">即將上線</span>'}
+    <div class="cover" style="background:${c}"><span class="ic">${p.icon}</span><span class="big">${p.big||''}</span></div>
+    <div class="body">
+      <h3>${p.title}</h3><p>${p.desc}</p>
+      <div class="meta"><span class="lv" style="background:${c}">${n}</span>${p.ext?'<span class="x">外部資源</span>':''}${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>
+      <div class="go"><span style="color:${c}">${has?'':'　'}</span><b style="background:${has?c:'#c9c2b5'}">${has?(p.site?'到 '+p.site+' 看 →':'進入 →'):'製作中'}</b></div>
+    </div></${tag}>`;
+}
+function render(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  const hit=p=>(filter==='all'||p.level===filter)&&(!q||(p.title+p.desc+p.tags.join(' ')+(p.ext?' 外部資源':'')).toLowerCase().includes(q));
+  const rowMode=filter==='all'&&!q;
+  const html=Object.entries(LV).map(([k,[n,c]])=>{
+    const ps=PAGES.filter(p=>p.level===k&&hit(p)); if(!ps.length)return '';
+    return `<section class="sec"><h2><span class="tag" style="background:${c}">${n}</span><small>${ps.length} 個${k==='c'?'圖卡':'網頁'}</small>${rowMode?`<span class="hint">左右滑動看更多 →</span><span class="more"><button onclick="slide(this,-1)" aria-label="上一頁">‹</button><button onclick="slide(this,1)" aria-label="下一頁">›</button></span>`:''}</h2><div class="${rowMode?'row':'grid'}">${ps.map(card).join('')}</div></section>`;
+  }).join('');
+  document.getElementById('list').innerHTML=html||`<div class="empty">${filter!=='all'&&!q?'這裡還沒有內容，敬請期待 ✨':'找不到符合的網頁 🙈'}</div>`;
+}
+function slide(b,d){const r=b.closest('.sec').querySelector('.row');r.scrollBy({left:d*r.clientWidth*0.9,behavior:'smooth'})}
+render();
+</script>
+</body>
+</html>
