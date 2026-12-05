@@ -194,6 +194,9 @@ function card(p){
       <div class="go"><span></span><b style="background:${has?c:'#c9c2b5'}">${has?(p.site?'到 '+p.site+' 看 →':'進入 →'):'製作中'}</b></div>
     </div></${tag}>`;
 }
+/* 新聞英文：依加入時間排序，最新的排第一張（新卡片加在清單最後面即可） */
+const NEWEST_FIRST=['n'];
+const byLevel=k=>{const ps=PAGES.filter(p=>p.level===k);return NEWEST_FIRST.includes(k)?ps.reverse():ps};
 const txt=p=>(p.title+p.desc+p.tags.join(' ')+(p.ext?' 外部資源':'')).toLowerCase();
 function render(){
   const q=document.getElementById('q').value.trim().toLowerCase(), L=document.getElementById('list');
@@ -203,11 +206,11 @@ function render(){
     return;
   }
   if(!cat){
-    L.innerHTML=`<div class="tiles">${Object.entries(LV).map(([k,[n,c]])=>{const ps=PAGES.filter(p=>p.level===k);
+    L.innerHTML=`<div class="tiles">${Object.entries(LV).map(([k,[n,c]])=>{const ps=byLevel(k);
       return `<button class="tile" style="background:${c}" onclick="location.hash='${k}'"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]||''}</svg><h3>${n}</h3><div class="n">${ps.length} 個網頁</div><ul>${ps.slice(0,3).map(p=>`<li>・${p.title}</li>`).join('')}</ul><span class="go2">進入 →</span></button>`}).join('')}</div>`;
     return;
   }
-  const [n,c]=LV[cat], all=PAGES.filter(p=>p.level===cat);
+  const [n,c]=LV[cat], all=byLevel(cat);
   const groups=[...new Set(all.map(grp))];
   const chipsH=['全部',...groups].map(t=>`<button class="${t===sub?'on':''}" style="${t===sub?'background:'+c:''}" onclick="sub='${t}';render()">${t}</button>`).join('');
   const show=sub==='全部'?groups:[sub], k=cols();
