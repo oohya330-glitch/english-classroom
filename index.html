@@ -134,6 +134,14 @@ main.incat .sub{gap:10px}
 main.incat .sub button{font-size:1.05rem;padding:10px 20px}
 }
 @media (max-width:600px){main.incat .grid .card{flex-basis:100%;max-width:100%}}
+/* 分類頁標題列：回首頁、分類名稱、搜尋集中成一條置中 */
+main.incat .bar.incat{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;width:fit-content;max-width:100%;gap:22px}
+main.incat .bar.incat .search{flex:0 1 280px;width:280px;max-width:100%}
+@media (max-width:760px){
+main.incat .bar.incat{width:100%;gap:12px}
+main.incat .cattitle{order:0}
+main.incat .bar.incat .search{flex:1 1 100%;width:100%}
+}
 </style>
 </head>
 <body>
