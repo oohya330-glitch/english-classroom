@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>直接引述 → 間接引述 互動教學</title>
+<meta name="claude:search" content="直接引述改間接引述的互動教學網頁，有逐步圖解、規則整理和分組選擇題練習。適合手機和平板使用。reported speech practice.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--A:#2563eb;--Abg:#e8f0ff;--B:#e8710a;--Bbg:#fff1e3;--P:#7c3aed;--Pbg:#f3ecff;--G:#0d9488;--Gbg:#e3f6f3;--ink:#1f2937;--muted:#6b7280;--good:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans TC",system-ui,sans-serif;color:var(--ink);background:#eef3fb;font-size:18px;line-height:1.6}
+header{background:#fff;border-bottom:1px solid #e5e7eb;position:sticky;top:0;z-index:10}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}
+h1{font-size:22px;margin:0;font-weight:900}h1 span{color:var(--A)}
+h1 em{font-style:normal;font-size:13px;font-weight:500;color:#9ca3af;margin-left:10px}
+button{font:inherit;cursor:pointer;color:var(--A);-webkit-text-fill-color:currentColor}
+nav{display:flex;gap:8px;margin-left:auto}
+nav button,.btn{border:0;background:#eef1f6;font-weight:700;border-radius:999px;padding:8px 16px}
+nav button.on,.btn.primary{background:var(--A);color:#fff}
+.btn:disabled{opacity:.35;cursor:default}
+.zoom{display:flex;align-items:center;gap:4px;background:#eef1f6;border-radius:999px;padding:3px}
+.zoom button{border:0;background:#fff;font-weight:900;width:40px;height:34px;border-radius:999px}
+main{padding:14px 20px 110px}
+.panel{display:none}.panel.on{display:block}
+.card{background:#fff;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.06);padding:20px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chips button{border:2px solid #e5e7eb;background:#fff;font-size:16px;font-weight:700;padding:7px 13px;border-radius:12px}
+.chips button.on{background:var(--A);border-color:var(--A);color:#fff}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.lg{font-weight:700;font-size:15px;padding:3px 12px;border-radius:999px}
+b.c,b.p,b.v,b.t{border-radius:6px;padding:0 4px}
+.c{color:var(--G);background:var(--Gbg)}.p{color:var(--A);background:var(--Abg)}.v{color:var(--B);background:var(--Bbg)}.t{color:var(--P);background:var(--Pbg)}
+.line,#fb{scroll-margin-bottom:100px;scroll-margin-top:140px}
+.line{border:2px solid #dfe8fb;background:#f7f9ff;border-radius:16px;padding:12px 18px;margin-bottom:10px;font-size:24px;font-weight:700;line-height:1.7}
+.line small{display:block;font-size:18px;color:var(--muted);font-weight:700}
+.line.orig{background:#fff8e6;border-color:#fde3a7}
+.line.old{opacity:.5;font-size:19px}
+.line.new{animation:fade .4s}
+.line.fin{border:3px solid var(--ink);background:#fff}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.float{position:fixed;right:20px;bottom:18px;z-index:30;display:flex;gap:8px;align-items:center;background:#fff;padding:8px 10px;border-radius:999px;box-shadow:0 4px 18px rgba(30,60,120,.18);white-space:nowrap}
+.hint{color:var(--muted);font-size:15px}
+table{width:100%;border-collapse:collapse;margin-bottom:6px}
+th{background:var(--ink);color:#fff;text-align:left;padding:8px 12px;font-size:16px}
+td{border-bottom:1px solid #e5e7eb;padding:8px 12px;vertical-align:top;width:50%}
+.kw{border:2px solid #dfe8fb;background:#f7f9ff;border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.kw h3{margin:0 0 6px;font-size:18px;color:var(--P)}
+.kw p{margin:4px 0;font-size:21px;font-weight:700}
+.kw p.zh{font-size:18px;font-weight:400;color:var(--muted)}
+.kw.warn{background:#fff5f5;border-color:#fecaca}.kw.warn h3{color:var(--bad)}
+.qnums{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.qnums button{width:38px;height:38px;border-radius:50%;border:2px solid #e5e7eb;background:#fff;font-weight:700}
+.qnums button.ok{background:#ecfdf3;border-color:var(--good);color:var(--good)}
+.qnums button.no{background:#fff7ed;border-color:var(--B);color:var(--B)}
+.qnums button.cur{background:var(--A);border-color:var(--A);color:#fff}
+.qbox{background:#fff8e6;border:2px solid #fde3a7;border-radius:16px;padding:12px 18px;margin-bottom:12px}
+.qtag{display:inline-block;background:#f59e0b;color:#fff;font-size:14px;font-weight:700;border-radius:999px;padding:1px 12px;margin-right:8px}
+.qtext{font-size:23px;font-weight:700;line-height:1.55;margin-top:6px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:center;text-align:left;border:2px solid #e5e7eb;background:#fbfcff;font-size:21px;font-weight:700;padding:9px 14px;border-radius:12px}
+.lt{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:var(--A);color:#fff;font-size:16px;margin-right:12px;flex:none}
+.opt.right{border-color:var(--good);background:#ecfdf3}.opt.right .lt{background:var(--good)}
+.opt.wrong{border-color:var(--bad);background:#fef2f2;color:#9ca3af}.opt.wrong .lt{background:#9ca3af}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;border-radius:12px;padding:12px 16px}
+.fb.ok{background:#ecfdf3}.fb.no{background:#fef2f2}
+.fb h3{margin:0;color:var(--good);font-size:19px}.fb.no h3{color:var(--bad)}
+.fb .btn{margin-top:8px}
+.done{text-align:center;padding:30px 0}.big{font-size:48px;font-weight:900;color:var(--A)}
+@media(max-width:700px){
+body{font-size:16px}.wrap{padding-left:12px;padding-right:12px}h1{font-size:18px;width:100%}nav{margin-left:0;gap:6px}nav button{font-size:14px;padding:6px 11px}
+.zoom button{width:42px;height:30px}.card{padding:14px}.chips button{font-size:14px;padding:6px 9px}
+.line{font-size:19px;padding:10px 12px}.line.old{font-size:16px}.kw p{font-size:18px}td,th{padding:6px 8px;font-size:15px}
+.qtext{font-size:19px}.opt{font-size:17px}.qnums button{width:34px;height:34px}
+.float{right:8px;left:8px;justify-content:center;bottom:8px}}
+html,body{height:100%;overflow:hidden}
+body{height:100vh;height:100dvh;display:flex;flex-direction:column}
+header{flex:none;position:static}
+main.wrap{flex:1;min-height:0;width:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:16px}
+.float{position:static;flex:none;align-self:center;margin:6px auto calc(8px + env(safe-area-inset-bottom))}
+@media(max-width:700px){.float{align-self:stretch;margin-left:8px;margin-right:8px}}
+.line,#fb{scroll-margin:8px}
+#sbar{position:fixed;right:3px;width:6px;border-radius:3px;background:#d5dbe6;z-index:40;pointer-events:none;display:none}
+#sbar i{position:absolute;left:0;width:100%;border-radius:3px;background:var(--A)}
+span.zh{display:block;font-size:16px;font-weight:400;line-height:1.5;color:var(--muted);margin-top:4px}
+h2{margin:0;font-size:21px}.motto{margin:2px 0 8px;font-weight:900;color:var(--A)}
+.step{display:flex;gap:10px;border:2px solid #dfe8fb;background:#f7f9ff;border-radius:12px;padding:6px 10px;margin-bottom:6px;line-height:1.45}
+.step i{font-style:normal;flex:none;width:28px;height:28px;border-radius:50%;background:var(--A);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.step b{color:var(--A)}.step small{display:block;color:var(--muted);font-size:14px}
+#steps .btn{margin-top:4px}#steps .hint{margin:4px 0}
+.line.skip{font-size:18px;padding:6px 14px;color:var(--muted);font-weight:700;opacity:.75}
+.line.skip.new{opacity:1}
+.line.think{background:#f3fbfa;border-color:#cdeee9;font-size:19px}
+b.h{background:linear-gradient(transparent 72%,#fde047 72%);border-radius:0;padding:0 3px}
+.why{margin-top:6px;background:#fef3e2;border:2px solid #fcd9a8;color:#92400e;border-radius:10px;padding:6px 10px;font-size:16px;font-weight:500;line-height:1.6}
+@media(min-width:701px){.top{padding-left:20px;padding-right:20px}}
+@media(min-width:701px) and (max-width:940px){.top h1{width:100%}nav{margin-left:0}}
+/* 平板：按鈕寬鬆一些 */
+@media(min-width:701px){.chips{gap:14px;margin-bottom:16px}.chips button{padding:11px 22px}nav{gap:14px}nav button{padding:11px 24px}.zoom{gap:8px;padding:5px}.zoom button{width:52px;height:38px}.float{gap:18px;padding:12px 18px}.float .btn{padding:12px 28px}.legend{gap:14px}.lg{padding:6px 16px}}
+/* 短答案在平板上三格並排，總寬度和題目框一樣 */
+@media(min-width:701px){.opts.short{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.opts.short .opt{justify-content:center;min-height:76px}}
+.qnums button{padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;text-align:center;-webkit-appearance:none;appearance:none}
+.fb.side{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.fb.side .btn{margin:0;flex:none;white-space:nowrap}
+.opts.short .opt{white-space:nowrap}
+@media(min-width:701px) and (max-width:940px){.opts.short{gap:10px}.opts.short .opt{padding-left:8px;padding-right:8px}}
+.qrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:12px}
+.qrow .qnums{margin:0}
+.qnav{display:flex;gap:12px;margin-left:auto}
+.qnav .btn{margin:0;white-space:nowrap}
+.qnav .btn:not(.primary){background:#fff;color:var(--A);border:2px solid #e5e7eb}
+.qnav .btn:disabled{opacity:.35}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+<h1>直接引述 <span>→ 間接引述</span><em>by Lulu Wu</em></h1>
+<nav><button data-tab="learn" class="on">① 圖解</button><button data-tab="rules">② 規則</button><button data-tab="practice">③ 練習</button></nav>
+<div class="zoom"><button id="zout">A−</button><button id="zin">A+</button></div>
+</div></header>
+<main class="wrap">
+<section class="panel on" id="learn"><div class="card">
+<div class="chips" id="picker"></div><div class="chips" id="sub"></div>
+<div class="legend"><span class="lg c">連接詞</span><span class="lg p">人稱</span><span class="lg v">時態／動詞</span><span class="lg t">時間、指示詞</span></div>
+<div id="stage"></div></div>
+</section>
+<section class="panel" id="rules"><div class="card"><div class="chips" id="rtabs"></div><div id="rbody"></div></div></section>
+<section class="panel" id="practice"><div class="card"><div class="chips" id="sets"></div><div class="qrow"><div class="qnums" id="qnums"></div><div class="qnav" id="qnav"></div></div><div id="quiz"></div></div></section>
+</main>
+<div class="float" id="ctl"><button class="btn" id="reset">↺</button><button class="btn" id="prev">◀ 上一步</button><button class="btn primary" id="next">下一步 ▶</button></div>
+<div id="sbar"><i></i></div>
+<script>
+/* {c:連接詞} {p:人稱} {v:動詞} {t:時間} */
+const f=s=>s.replace(/\{([cpvth]):([^}]*)\}/g,'<b class="$1">$2</b>');
+const $=id=>document.getElementById(id);
+const chips=(el,names,cur,cb)=>{el.innerHTML=names.map((n,i)=>`<button class="${i===cur?'on':''}">${n}</button>`).join('');[...el.children].forEach((b,i)=>b.onclick=()=>cb(i));};
+
+const NAMES=['連接','語序','人稱','時態','時間'];
+const EX=[
+{name:'肯定句',zh:'珊卓{c:說}，{p:她}{t:隔天}將會前往紐約。',orig:'Sandra said, "I will leave for New York tomorrow."',done:'Sandra said that she would leave for New York the next day.',steps:[
+['加 that（可省略），拿掉引號','Sandra said {c:that} I will leave for New York tomorrow.'],
+['肯定句本來就是「主詞＋動詞」',null],
+['I → she','Sandra said that {p:she} will leave for New York tomorrow.'],
+['said 是過去式，後面也要改：will → would','Sandra {h:said} that she {v:would} leave for New York tomorrow.'],
+['tomorrow → the next day','Sandra said that she would leave for New York {t:the next day}.']]},
+{name:'肯定句',zh:'賈許{c:說}，{p:他}{t:前一天}看到{p:我的}前男友。',orig:'Josh said, "I saw your ex-boyfriend yesterday."',done:'Josh said that he had seen my ex-boyfriend the day before.',steps:[
+['加 that（可省略），拿掉引號','Josh said {c:that} I saw your ex-boyfriend yesterday.'],
+['肯定句本來就是「主詞＋動詞」',null],
+['I → he，your → my','Josh said that {p:he} saw {p:my} ex-boyfriend yesterday.'],
+['said 是過去式，後面也要改：saw → had seen','Josh {h:said} that he {v:had seen} my ex-boyfriend yesterday.','為什麼用 had seen？因為他<b>先看到</b>，<b>之後才說</b>。<br>① 先：看到 had seen<br>② 後：說 said'],
+['yesterday → the day before','Josh said that he had seen my ex-boyfriend {t:the day before}.','the day before＝<b>說話那天的前一天</b>。']]},
+{name:'Yes/No 問句',zh:'傑森{c:問}我，{p:我}{c:是否}需要{p:他的}幫忙。',orig:'Jason asked me, "Do you need my help?"',done:'Jason asked me if I needed his help.',steps:[
+['加 if / whether','Jason asked me {c:if} do you need my help?'],
+['拿掉 do，問號改句號','Jason asked me if {v:you need} my help.'],
+['you → I，my → his','Jason asked me if {p:I} need {p:his} help.'],
+['asked 是過去式，後面也要改：need → needed','Jason {h:asked} me if I {v:needed} his help.'],
+['句中沒有時間詞',null]]},
+{name:'Yes/No 問句',zh:'蘇珊{c:問}我，{p:我}{c:是否}可以當{p:她的}伴娘。',orig:'Susan asked me, "Will you be my bridesmaid?"',done:'Susan asked me if I would be her bridesmaid.',steps:[
+['加 if / whether','Susan asked me {c:if} will you be my bridesmaid?'],
+['will 移到主詞後面，問號改句號','Susan asked me if {v:you will} be my bridesmaid.'],
+['you → I，my → her','Susan asked me if {p:I} will be {p:her} bridesmaid.'],
+['asked 是過去式，後面也要改：will → would','Susan {h:asked} me if I {v:would} be her bridesmaid.'],
+['句中沒有時間詞',null]]},
+{name:'wh- 問句',zh:'我{c:問}艾咪，{p:她}{v:之前}{c:為什麼}對我說謊。',orig:'I asked Amy, "Why did you lie to me?"',done:'I asked Amy why she had lied to me.',steps:[
+['why 直接當連接詞','I asked Amy {c:why} did you lie to me?'],
+['拿掉 did（lie 變回 lied），問號改句號','I asked Amy why {v:you lied} to me.'],
+['you → she','I asked Amy why {p:she} lied to me.'],
+['asked 是過去式，後面也要改：lied → had lied','I {h:asked} Amy why she {v:had lied} to me.','為什麼用 had lied？因為她<b>先說謊</b>，我<b>之後才問</b>。<br>① 先：說謊 had lied<br>② 後：問 asked'],
+['句中沒有時間詞',null]]},
+{name:'wh- 問句',zh:'老師{c:問}我，{p:我}覺得{t:那本}書{c:如何}。',orig:'My teacher asked me, "What do you think about this book?"',done:'My teacher asked me what I thought about that book.',steps:[
+['what 直接當連接詞','My teacher asked me {c:what} do you think about this book?'],
+['拿掉 do，問號改句號','My teacher asked me what {v:you think} about this book.'],
+['you → I','My teacher asked me what {p:I} think about this book.'],
+['asked 是過去式，後面也要改：think → thought','My teacher {h:asked} me what I {v:thought} about this book.'],
+['this → that','My teacher asked me what I thought about {t:that} book.','轉述時書不在眼前，所以用 <b>that</b>。']]},
+{name:'祈使句',zh:'老師{v:叫}{p:我}{c:不要}打混。',orig:'The teacher said to me, "Don\'t fool around."',done:'The teacher told me not to fool around.',steps:[
+['said to → told（叫）；否定用 not to＋原形','The teacher {v:told} me {c:not to} fool around.'],
+['已經是「not to＋原形」',null],
+['句中沒有要改的人稱',null],
+['to 後面用原形',null],
+['句中沒有時間詞',null]]},
+{name:'祈使句',zh:'瑪莉{v:要}{p:我}遞鹽巴給{p:她}。',orig:'Mary said to me, "Please pass me the salt."',done:'Mary asked me to pass her the salt.',steps:[
+['said to → asked（有 please，是請求）；加 to，拿掉 please','Mary {v:asked} me {c:to} pass me the salt.'],
+['已經是「to＋原形」',null],
+['me → her','Mary asked me to pass {p:her} the salt.'],
+['to 後面用原形',null],
+['句中沒有時間詞',null]]}];
+/* 祈使句是國中句型：只留有改動的步驟 */
+EX.filter(e=>e.name==='祈使句').forEach(e=>{e.steps.forEach((x,i)=>x[3]=NAMES[i]);e.steps=e.steps.filter(x=>x[1]);});
+let ex=0,st=0;
+function render(){
+ const E=EX[ex];
+ const k=ex>>1;chips($('picker'),EX.filter((e,i)=>!(i%2)).map(e=>e.name),k,i=>{ex=i*2;st=0;render();});
+ chips($('sub'),['例 1','例 2'],ex%2,i=>{ex=k*2+i;st=0;render();});
+ const n=E.steps.length;
+ $('stage').innerHTML=`<div class="line orig"><small>直接引述</small>${E.orig}</div><div class="line think"><small>先用中文想：他說……</small>${f(E.zh)}</div>`+E.steps.slice(0,st).map((x,i)=>{const now=i===st-1?'new':'old';return x[1]?`<div class="line ${now}"><small>步驟 ${i+1}【${x[3]||NAMES[i]}】${x[0]}</small>${f(x[1])}${x[2]?`<div class="why">${x[2]}</div>`:''}</div>`:`<div class="line skip ${now}">步驟 ${i+1}【${x[3]||NAMES[i]}】不用改：${x[0]}</div>`}).join('')+(st>n?`<div class="line new fin"><small>✓ 完成（間接引述）</small>${E.done}<span class="zh">${E.zh.replace(/\{\w:([^}]*)\}/g,'$1')}</span></div>`:'');
+ $('prev').disabled=st===0;
+ $('next').disabled=st>E.steps.length&&ex===EX.length-1;
+ $('next').textContent=st>E.steps.length?'下一例 ▶':st===E.steps.length?'看完成句 ▶':'下一步 ▶';
+ if(st){const l=$('stage').lastElementChild;setTimeout(()=>l.scrollIntoView({behavior:'smooth',block:'nearest'}),50);}
+}
+$('next').onclick=()=>{if(st<=EX[ex].steps.length)st++;else if(ex<EX.length-1){ex++;st=0;}render();};
+$('prev').onclick=()=>{if(st)st--;render();};
+$('reset').onclick=()=>{st=0;render();};
+render();
+
+const kw=(h,list,zh,warn,tr)=>`<div class="kw${warn?' warn':''}"><h3>${h}</h3>${list.map((x,i)=>`<p>${f(x)}</p>${tr&&i===0?`<p class="zh">中文：${tr[1]}</p>`:''}`).join('')}${zh?`<p class="zh">${zh}</p>`:''}</div>`;
+const R=[
+['時態',[
+['現在簡單 → 過去簡單','I {v:take} the bus.','he {v:took} the bus.'],
+['現在進行 → 過去進行','I {v:am taking} a bath.','he {v:was taking} a bath.'],
+['現在完成 → 過去完成','I {v:have taken} the test.','he {v:had taken} the test.'],
+['過去簡單 → 過去完成','I {v:took} a photo.','he {v:had taken} a photo.'],
+['will / can / may → would / could / might','I {v:can} swim.','he {v:could} swim.']
+].map((r,n)=>kw(r[0],['"'+r[1]+'"','→ He said '+r[2]],'',0,[['「我搭公車。」','他說他搭公車。'],['「我正在洗澡。」','他說他正在洗澡。'],['「我已經考過試了。」','他說他已經考過試了。'],['「我拍了一張照片。」','他說他拍了一張照片。'],['「我會游泳。」','他說他會游泳。']][n])).join('')],
+['時間、指示詞','<table><tr><th>直接</th><th>間接</th></tr>'+[['today / tonight','that day / that night'],['this week / month','that week / month'],['tomorrow','the next day / the following day'],['next week / month','the next week / month'],['yesterday','the day before / the previous day'],['last night / week','the night / week before'],['two days ago','two days before / earlier'],['now','then'],['here','there'],['this / these','that / those']].map((r,n)=>`<tr><td>${r[0]}<span class="zh">${'今天／今晚,這週／這個月,明天,下週／下個月,昨天,昨晚／上週,兩天前,現在,這裡,這／這些'.split(',')[n]}</span></td><td><b class="t">${r[1]}</b><span class="zh">${'那天／那晚,那週／那個月,隔天,下週／下個月,前一天,前一晚／前一週,兩天之前,那時,那裡,那／那些'.split(',')[n]}</span></td></tr>`).join('')+'</table>'],
+['肯定／否定',kw('said (that)',['Rosa said, "I am available today."','→ Rosa said {c:that} {p:she} {v:was} available {t:that day}.'],'',0,['羅莎說：「我今天有空。」','羅莎說她那天有空。'])+kw('said to + 人 → told + 人',['Andy said to his wife, "I have been faithful to you."','→ Andy {v:told} his wife that he had been faithful to {p:her}.'],'say 後面不直接接人；tell 後面要接人',0,['安迪對他太太說：「我一直對你很忠誠。」','安迪告訴他太太他一直對她很忠誠。'])],
+['問句',kw('Yes/No 問句：if / whether + S + V',['Susan asked me, "Will you be my bridesmaid?"','→ Susan asked me {c:if} {p:I} {v:would} be {p:her} bridesmaid.'],'',0,['蘇珊問我：「你願意當我的伴娘嗎？」','蘇珊問我是否可以當她的伴娘。'])+kw('wh- 問句：疑問詞 + S + V',['My teacher asked me, "What do you think about this book?"','→ My teacher asked me {c:what} I {v:thought} about {t:that} book.'],'重點：子句用直述句語序，沒有 do / does / did',0,['老師問我：「你覺得這本書如何？」','我的老師問我覺得那本書如何。'])],
+['祈使句',kw('tell / ask / order / advise + 人 + (not) to V',['Mary said, "Please pass me the salt."','→ Mary {v:asked} me {c:to} pass {p:her} the salt.'],'',0,['瑪莉說：「請把鹽遞給我。」','瑪莉要我遞鹽巴給她。'])+kw('否定祈使句：Don\'t → not to V',['The teacher said to me, "Don\'t fool around."','→ The teacher {v:told} me {c:not to} fool around.'],'',0,['','老師叫我不要打混。'])+kw("Let's → suggest that S (should) V",['Angela said, "Let\'s go to the movies."','→ Angela suggested {c:that} we {v:(should) go} to the movies.'],'that 子句動詞用原形；也可說 suggested going to the movies',0,['安琪拉說：「我們去看電影吧。」','安琪拉提議我們去看電影。'])],
+['⚠ 小心',kw('不變的事實、真理：時態可以不變',['The teacher said, "The earth is round."','→ The teacher said the earth {v:is} round.'],'',1,['老師說：「地球是圓的。」','老師說地球是圓的。'])+kw('問句改間接引述，不可保留疑問語序',['✗ He asked me where did I live.','✓ He asked me where I {v:lived}.'],'',1,['✗ 錯誤語序','他問我住在哪裡。'])]];
+let ri=0;
+function rules(){chips($('rtabs'),R.map(r=>r[0]),ri,i=>{ri=i;rules();document.querySelector('main').scrollTo(0,0);});$('rbody').innerHTML=R[ri][1];}
+rules();
+
+/* 每題：[題目, 正解, 誘答1, 誘答2, 解析] */
+const S=[
+['A 人稱',[
+['Sandra said, "I am tired."<br>→ Sandra said ____ was tired.','she','I','you','說話的人是 Sandra → she。','珊卓說她很累。'],
+['Josh said to me, "I like your bag."<br>→ Josh told me he liked ____ bag.','my','your','his','Josh 對「我」說的 your → my。','賈許告訴我他喜歡我的包包。'],
+['Andy said to his wife, "I love you."<br>→ Andy told his wife that he loved ____ .','her','you','him','you 指太太 → her。','安迪告訴他太太他愛她。'],
+['Tom and Ann said, "We are hungry."<br>→ Tom and Ann said ____ were hungry.','they','we','you','we 指 Tom and Ann → they。','湯姆和安說他們餓了。']]],
+['B 時態',[
+['Jack said, "I want to do it."<br>→ Jack said he ____ to do it.','wanted','wants','will want','現在簡單式 → 過去簡單式。','傑克說他想要做這件事。'],
+['Rosa said, "I am cooking."<br>→ Rosa said she ____ .','was cooking','is cooking','had cooked','現在進行式 → 過去進行式。','羅莎說她正在煮飯。'],
+['Ben said, "I have lost my key."<br>→ Ben said he ____ his key.','had lost','has lost','was losing','現在完成式 → 過去完成式。','班說他弄丟了鑰匙。'],
+['Josh said, "I saw a ghost."<br>→ Josh said he ____ a ghost.','had seen','has seen','sees','過去簡單式 → 過去完成式。','賈許說他看到鬼了。'],
+['Amy said, "I can drive."<br>→ Amy said she ____ drive.','could','can','may','can → could。','艾咪說她會開車。'],
+['Ken said, "I may be late."<br>→ Ken said he ____ be late.','might','may','must','may → might。','肯恩說他可能會遲到。']]],
+['C 時間',[
+['"I am free today."<br>→ She said she was free ____ .','that day','today','the next day','today → that day。','她說她那天有空。'],
+['"I will call you tomorrow."<br>→ He said he would call me ____ .','the next day','tomorrow','the day before','tomorrow → the next day。','他說他隔天會打電話給我。'],
+['"I met him yesterday."<br>→ She said she had met him ____ .','the day before','yesterday','the next day','yesterday → the day before。','她說她前一天見到了他。'],
+['"We will move next month."<br>→ They said they would move ____ .','the next month','the month before','next month','next month → the next month。','他們說下個月會搬家。'],
+['"I was sick last week."<br>→ He said he had been sick ____ .','the week before','last week','the next week','last week → the week before。','他說他前一週生病了。'],
+['"I bought it two days ago."<br>→ He said he had bought it two days ____ .','before','ago','after','ago → before / earlier。','他說他兩天前買了它。']]],
+['D 肯定否定',[
+['Sandra said, "I will leave tomorrow."','Sandra said she would leave the next day.','Sandra said I would leave the next day.','Sandra said she will leave the day before.','I → she，will → would，tomorrow → the next day。','珊卓說她隔天會離開。'],
+['Josh said, "I saw your ex-boyfriend yesterday."','Josh said he had seen my ex-boyfriend the day before.','Josh said he saw your ex-boyfriend yesterday.','Josh said he has seen my ex-boyfriend the day before.','your → my，saw → had seen。','賈許說他前一天看到我的前男友。'],
+['Billy said to me, "I bought an iPad two days ago."','Billy told me he had bought an iPad two days before.','Billy said me he had bought an iPad two days before.','Billy told me he has bought an iPad two days ago.','said to me → told me。','比利跟我說他兩天前買了一臺 iPad。'],
+['Andy said to his wife, "I have been faithful to you."','Andy told his wife he had been faithful to her.','Andy told his wife he has been faithful to you.','Andy said his wife he had been faithful to her.','you → her，have been → had been。','安迪告訴他太太他一直對她很忠誠。'],
+['May said, "I don\'t like this movie."','May said she didn\'t like that movie.','May said she doesn\'t like this movie.','May said she hadn\'t like that movie.','don\'t → didn\'t，this → that。','梅說她不喜歡那部電影。']]],
+['E Yes/No 問句',[
+['Susan asked me, "Will you be my bridesmaid?"','Susan asked me if I would be her bridesmaid.','Susan asked me if would I be her bridesmaid.','Susan asked me that I would be my bridesmaid.','用 if，語序為 S + V。','蘇珊問我是否可以當她的伴娘。'],
+['Jason asked me, "Do you need my help?"','Jason asked me if I needed his help.','Jason asked me if did I need his help.','Jason asked me if he needed my help.','you → I，my → his。','傑森問我是否需要他的幫忙。'],
+['Mom asked me, "Did you eat lunch?"','Mom asked me whether I had eaten lunch.','Mom asked me whether had I eaten lunch.','Mom asked me whether I eat lunch.','過去式 → had + p.p.。','媽媽問我是否吃過午餐了。'],
+['He asked her, "Are you busy now?"','He asked her if she was busy then.','He asked her if was she busy then.','He asked her if you were busy now.','are → was，now → then。','他問她那時忙不忙。']]],
+['F wh- 問句',[
+['My teacher asked me, "What do you think about this book?"','My teacher asked me what I thought about that book.','My teacher asked me what did I think about that book.','My teacher asked me what do you think about this book.','不用 do，think → thought。','我的老師問我覺得那本書如何。'],
+['I asked Amy, "Why did you lie to me?"','I asked Amy why she had lied to me.','I asked Amy why did she lie to me.','I asked Amy why had she lied to me.','疑問詞 + S + had p.p.。','我問艾咪之前為什麼對我說謊。'],
+['He asked me, "Where do you live?"','He asked me where I lived.','He asked me where did I live.','He asked me where lived I.','直述句語序。','他問我住在哪裡。'],
+['She asked him, "When will you come back?"','She asked him when he would come back.','She asked him when would he come back.','She asked him when will he come back.','will → would，he 在前。','她問他什麼時候回來。']]],
+['G 祈使句',[
+['The teacher said to me, "Don\'t fool around."','The teacher told me not to fool around.','The teacher told me to not fooling around.','The teacher said me not to fool around.','否定：tell + 人 + not to V。','老師叫我不要打混。'],
+['Mary said to me, "Please pass me the salt."','Mary asked me to pass her the salt.','Mary asked me pass her the salt.','Mary asked me to passed me the salt.','有 please → ask + 人 + to V。','瑪莉要我遞鹽巴給她。'],
+['Angela said, "Let\'s go to the movies."','Angela suggested that we go to the movies.','Angela suggested us to go to the movies.','Angela suggested that we to go to the movies.','suggest that S (should) V。','安琪拉提議我們去看電影。'],
+['The doctor said to him, "Exercise more."','The doctor advised him to exercise more.','The doctor advised him exercise more.','The doctor advised to him exercising more.','advise + 人 + to V。','醫生建議他多運動。'],
+['The officer said to the men, "Don\'t move."','The officer ordered the men not to move.','The officer ordered the men to not moving.','The officer ordered to the men don\'t move.','order + 人 + not to V。','警官命令那些男子不准動。']]]];
+let si=0,qi=0,rec=[];
+function start(i){si=i;qi=0;rec=[];show();}
+function nums(){$('qnums').innerHTML=S[si][1].map((_,i)=>`<button class="${i===qi?'cur':rec[i]===true?'ok':rec[i]===false?'no':''}">${i+1}</button>`).join('');[...$('qnums').children].forEach((b,i)=>b.onclick=()=>{qi=i;show();});
+ $('qnav').innerHTML=`<button class="btn" id="pv"${qi?'':' disabled'}>◀ 上一題</button><button class="btn primary" id="nx"${qi<S[si][1].length-1?'':' disabled'}>下一題 ▶</button>`;
+ $('pv').onclick=()=>{qi--;show();};$('nx').onclick=()=>{qi++;show();};}
+function show(){
+ chips($('sets'),S.map(s=>s[0]),si,start);nums();
+ const q=S[si][1][qi],opts=q.slice(1,4).map(o=>({o,r:Math.random()})).sort((a,b)=>a.r-b.r).map(x=>x.o);
+ const full=si>=3;
+ $('quiz').innerHTML=`<div class="qbox"><span class="qtag">題目</span><span class="hint">${full?'選出正確的間接引述句':'選出正確答案'}</span><div class="qtext">${q[0]}</div><span class="zh">${q[5]}</span></div><div class="opts${opts.every(o=>o.length<=20)?' short':''}">${opts.map((o,i)=>`<button class="opt"><span class="lt">${'ABC'[i]}</span><span>${o}</span></button>`).join('')}</div><div id="fb"></div>`;
+ [...document.querySelectorAll('.opt')].forEach((b,i)=>b.onclick=()=>{
+  if(opts[i]===q[1]){
+   if(rec[qi]===undefined)rec[qi]=true;nums();b.classList.add('right');document.querySelectorAll('.opt').forEach(x=>x.disabled=true);
+   const last=qi===S[si][1].length-1;
+   $('fb').innerHTML=`<div class="fb ok side"><div><h3>✓ 答對了！</h3>${q[4]}</div>${last?'<button class="btn primary" id="go">看成績</button>':''}</div>`;
+   if(last)$('go').onclick=done;
+  }else{
+   if(rec[qi]===undefined)rec[qi]=false;b.classList.add('wrong');b.disabled=true;
+   $('fb').innerHTML=`<div class="fb no"><h3>再想想看</h3>檢查：連接詞 → 語序 → 人稱 → 時態 → 時間詞</div>`;
+  }
+  $('fb').scrollIntoView({behavior:'smooth',block:'nearest'});
+ });
+}
+function done(){
+ $('qnums').innerHTML='';$('qnav').innerHTML='';
+ $('quiz').innerHTML=`<div class="done"><div class="hint">${S[si][0]}　完成！</div><div class="big">${rec.filter(Boolean).length} / ${S[si][1].length}</div><p>第一次就答對的題數</p><button class="btn" id="redo">重做這一組</button> ${si<S.length-1?'<button class="btn primary" id="ns">下一組 ▶</button>':''}</div>`;
+ $('redo').onclick=()=>start(si);if($('ns'))$('ns').onclick=()=>start(si+1);
+}
+start(0);
+
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id===b.dataset.tab));$('ctl').style.display=b.dataset.tab==='learn'?'':'none';bar();document.querySelector('main').scrollTo(0,0);});
+function bar(){const m=document.querySelector('main'),s=$('sbar'),r=m.getBoundingClientRect(),over=m.scrollHeight-m.clientHeight;
+ s.style.display=over>4?'block':'none';if(over<=4)return;
+ const h=r.height-12,t=Math.max(36,h*m.clientHeight/m.scrollHeight);
+ s.style.top=r.top+6+'px';s.style.height=h+'px';s.firstChild.style.height=t+'px';s.firstChild.style.top=(h-t)*Math.min(1,m.scrollTop/over)+'px';}
+document.querySelector('main').addEventListener('scroll',bar);addEventListener('resize',bar);
+new MutationObserver(()=>requestAnimationFrame(bar)).observe(document.querySelector('main'),{subtree:true,childList:true,attributes:true,attributeFilter:['class']});
+let z=1;try{z=+localStorage.getItem('rs-zoom')||1}catch(e){}
+function zoom(v){z=Math.min(1.8,Math.max(.8,Math.round(v*10)/10));document.querySelectorAll('.panel').forEach(p=>p.style.zoom=z);bar();try{localStorage.setItem('rs-zoom',z)}catch(e){}}
+$('zin').onclick=()=>zoom(z+.1);$('zout').onclick=()=>zoom(z-.1);zoom(z);
+</script>
+<script>
+(function(){
+function fit(){document.querySelectorAll('.opts.short').forEach(function(o){
+o.style.gridTemplateColumns='';
+if([].some.call(o.querySelectorAll('.opt'),function(x){return x.scrollWidth>x.clientWidth+1}))o.style.gridTemplateColumns='1fr';});}
+new MutationObserver(fit).observe(document.body,{childList:true,subtree:true});
+addEventListener('resize',fit);addEventListener('click',function(){setTimeout(fit,0)});fit();
+})();
+</script>
+</body>
+</html>
