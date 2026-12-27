@@ -97,6 +97,14 @@ footer{text-align:center;color:#b0a58f;font-size:.9rem;padding:20px 0 30px}
 .bar.incat .back{margin:0;white-space:nowrap;background:#f6f1e8;box-shadow:none}
 .bar.incat .search{flex:0 1 260px;min-width:0}
 @media (max-width:600px){.bar:not(.incat) .search{flex:1 1 100%}.chip{padding:8px 14px;font-size:.95rem}}
+/* 分類頁：版面置中，不壓到上方標題區 */
+main.incat{margin-top:22px}
+main.incat .bar{margin:0 auto}
+main.incat .sec>h2,main.incat .sub,main.incat .gsec>h3{justify-content:center}
+main.incat .gsec>h3 .all{margin-left:8px}
+main.incat .grid{display:flex;flex-wrap:wrap;justify-content:center}
+main.incat .grid .card{flex:1 1 270px;max-width:286px}
+@media (max-width:600px){main.incat .grid .card{flex-basis:100%;max-width:100%}}
 </style>
 </head>
 <body>
@@ -227,6 +235,7 @@ function render(){
   // 分類頁：回首頁和（縮短的）搜尋框放在同一排
   const chips=document.getElementById('chips');
   chips.parentElement.classList.toggle('incat',!!cat);
+  chips.closest('main').classList.toggle('incat',!!cat);
   document.getElementById('q').placeholder=cat?'搜尋關鍵字…':'搜尋：關係代名詞、Unit 4…';
   chips.innerHTML=cat?`<button class="back" onclick="location.hash=''">← 回首頁</button>`:HINT;
   const q=document.getElementById('q').value.trim().toLowerCase(), L=document.getElementById('list');
