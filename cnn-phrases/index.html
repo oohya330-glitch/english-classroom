@@ -42,7 +42,7 @@ h2{display:inline-block;font-size:16px;background:var(--yellow);border:2px solid
 <div id="tabs"></div>
 <div class="tools">
 <input id="q" type="search" inputmode="numeric" placeholder="輸入 Track 號碼直接找（1–280）">
-<button id="reset">清除已上過記號</button>
+<button id="reset">清除已學過記號</button>
 </div>
 </div></header>
 <main id="list"></main>
@@ -56,7 +56,7 @@ const $=s=>document.querySelector(s);
 function card(u,i){
   const t=u*35+i,a=2*i-1,v=2*i,base=BASE+U[u][0]+"/";
   return `<div class="card ${done[t]?"done":""} ${last==t?"last":""}" data-t="${t}" style="--t:${U[u][3]}">
-<div class="top"><span class="no">${i}</span><label><input type="checkbox" ${done[t]?"checked":""}> 已上過</label></div>
+<div class="top"><span class="no">${i}</span><label><input type="checkbox" ${done[t]?"checked":""}> 已學過</label></div>
 <div class="links"><a href="${base+a}" target="_blank" rel="noopener">🎧 音檔<small>Track ${String(t).padStart(3,"0")}</small></a>
 <a class="v" href="${base+v}" target="_blank" rel="noopener">▶ 影片<small>CNN 影片 ${i}</small></a></div></div>`;
 }
@@ -72,7 +72,7 @@ $("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=+b.da
 $("#q").oninput=render;
 $("#list").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const c=a.closest(".card");last=c.dataset.t;save("cnn-last",last);document.querySelectorAll(".card.last").forEach(x=>x.classList.remove("last"));c.classList.add("last")});
 $("#list").addEventListener("change",e=>{const c=e.target.closest(".card");done[c.dataset.t]=e.target.checked;save("cnn-done",done);c.classList.toggle("done",e.target.checked)});
-$("#reset").onclick=e=>{const b=e.target;if(b.dataset.sure){done={};save("cnn-done",done);delete b.dataset.sure;b.textContent="清除已上過記號";render()}else{b.dataset.sure=1;b.textContent="再按一次確定清除"}};
+$("#reset").onclick=e=>{const b=e.target;if(b.dataset.sure){done={};save("cnn-done",done);delete b.dataset.sure;b.textContent="清除已學過記號";render()}else{b.dataset.sure=1;b.textContent="再按一次確定清除"}};
 render();
 </script>
 </body>
