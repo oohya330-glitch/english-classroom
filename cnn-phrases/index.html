@@ -42,6 +42,8 @@ h2{display:inline-block;font-size:16px;background:var(--yellow);border:2px solid
 #player .btns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
 #player button,#player .btns a{font:inherit;font-size:15px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:20px;padding:4px 14px;cursor:pointer;text-decoration:none}
 #player button[aria-pressed=true]{background:var(--pink)}
+#q{flex:1 1 150px!important;max-width:300px;min-width:0}
+#lessons{font-weight:700;color:var(--ink);text-decoration:none;background:var(--yellow);border:2px solid var(--ink);border-radius:20px;padding:6px 16px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -50,6 +52,7 @@ h2{display:inline-block;font-size:16px;background:var(--yellow);border:2px solid
 <div id="tabs"></div>
 <div class="tools">
 <input id="q" type="search" inputmode="numeric" placeholder="輸入 Track 號碼直接找（1–280）">
+<a id="lessons" href="https://claude.ai/artifact/V9iLcaYPm1PzmY63bEoKsE" target="_blank" rel="noopener">📖 看課文</a>
 <button id="reset">清除已學過記號</button>
 </div>
 </div></header>
