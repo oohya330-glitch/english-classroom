@@ -44,17 +44,34 @@ h2{display:inline-block;font-size:16px;background:var(--yellow);border:2px solid
 #player button[aria-pressed=true]{background:var(--pink)}
 #q{flex:1 1 150px!important;max-width:300px;min-width:0}
 #lessons{font-weight:700;color:var(--ink);text-decoration:none;background:var(--yellow);border:2px solid var(--ink);border-radius:20px;padding:6px 16px;white-space:nowrap}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;background:var(--pool) radial-gradient(circle at 46% 120%,#ffffff55 0 46px,transparent 47px);border:2px solid var(--ink);border-radius:18px;padding:12px 16px;box-shadow:4px 4px 0 var(--ink);margin:0 4px 12px 0}
+.hero .title{margin-right:auto}
+.hero h1{font-size:26px;background:none;border:0;border-radius:0;box-shadow:none;padding:0;margin:0;white-space:nowrap}
+.hero .title p{display:inline-block;margin-top:4px;font-size:13px;font-weight:600;background:#fff;border-radius:20px;padding:2px 12px}
+.wave{display:flex;align-items:center;gap:5px;height:40px;margin-right:auto}
+.wave i{width:7px;border:2px solid var(--ink);border-radius:6px;background:#fff;height:40%}
+.wave i:nth-child(2n){background:var(--yellow);height:75%}
+.wave i:nth-child(3n){background:var(--pink);height:100%}
+.hero .tools{margin:0;flex-wrap:nowrap;justify-content:flex-end}
+.hero #q{flex:0 1 210px!important;width:210px}
+.hero #lessons{flex:none;font-size:16px;box-shadow:3px 3px 0 var(--ink);padding:8px 18px}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+@media(max-width:760px){.wave{display:none}}
+@media(max-width:600px){.side{width:100%}.hero .tools{width:100%}.hero #q{flex:1 1 0!important;width:0}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<h1>CNN 美式片語 <span>280 則</span></h1>
-<div id="tabs"></div>
-<div class="tools">
-<input id="q" type="search" inputmode="numeric" placeholder="輸入 Track 號碼直接找（1–280）">
+<div class="hero">
+<div class="title"><h1>CNN 美式片語 <span>280 則</span></h1><p>主播教你說・聽音檔、看影片</p></div>
+<div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="side"><div class="tools">
+<input id="q" type="search" inputmode="numeric" placeholder="Track 號碼（1–280）">
 <a id="lessons" href="https://claude.ai/artifact/V9iLcaYPm1PzmY63bEoKsE" target="_blank" rel="noopener">📖 看課文</a>
-<button id="reset">清除已學過記號</button>
 </div>
+<button id="reset">清除已學過記號</button></div>
+</div>
+<div id="tabs"></div>
 </div></header>
 <main id="list"></main>
 <div id="player" hidden><div>
