@@ -57,7 +57,7 @@ h2{display:inline-block;font-size:16px;background:var(--yellow);border:2px solid
 <div id="player" hidden><div>
 <p id="now"></p>
 <audio id="au" controls preload="none"></audio>
-<div class="btns"><button id="back5">↺ 倒退 5 秒</button><button id="slow" aria-pressed="false">慢速</button><a id="off" target="_blank" rel="noopener">官方播放頁</a><button id="shut">✕ 關閉</button></div>
+<div class="btns"><button id="slow" aria-pressed="false">慢速</button><a id="off" target="_blank" rel="noopener">官方播放頁</a><button id="shut">✕ 關閉</button></div>
 </div></div>
 <script>
 const BASE="https://qrcode.liveabc.com/book/a806a6ae-2aa1-4bdf-b610-7703560fc984/";
@@ -95,7 +95,6 @@ au.src="https://storage.liveabc.com/qrcode/a806a6ae-2aa1-4bdf-b610-7703560fc984/
 au.playbackRate=au.defaultPlaybackRate=slow.getAttribute("aria-pressed")==="true"?0.75:1;
 $("#now").textContent="🎧 Track "+t;$("#off").href=l.href;box.hidden=false;fit();au.play().catch(()=>{})});
 au.onerror=()=>$("#now").textContent="音檔播不出來，請按「官方播放頁」";
-$("#back5").onclick=()=>au.currentTime=Math.max(0,au.currentTime-5);
 slow.onclick=()=>{const on=slow.getAttribute("aria-pressed")!=="true";slow.setAttribute("aria-pressed",on);au.playbackRate=au.defaultPlaybackRate=on?0.75:1};
 $("#shut").onclick=()=>{au.pause();box.hidden=true;fit()};
 render();
