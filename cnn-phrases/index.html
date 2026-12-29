@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CNN 美式片語 快速目錄</title>
+<style>
+:root{--ink:#14323a;--mint:#e8fbf6;--pool:#2bb3f3;--teal:#2ec4b6;--pink:#ff6b8b;--yellow:#ffe45e;--amber:#ffb703}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Microsoft JhengHei",sans-serif;background:var(--mint);color:var(--ink)}
+header{position:sticky;top:0;z-index:2;background:var(--mint);padding:10px 14px 10px;border-bottom:2px solid var(--ink)}
+.wrap{max-width:980px;margin:0 auto}
+h1{font-size:20px;background:var(--pool);border:2px solid var(--ink);border-radius:14px;padding:12px 14px;box-shadow:4px 4px 0 var(--ink);margin:0 4px 12px 0}
+h1 span{display:inline-block;background:var(--yellow);border-radius:20px;padding:2px 10px;font-size:13px;transform:rotate(-6deg);margin-left:6px}
+#tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#tabs button{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:24px;padding:5px 2px;cursor:pointer;font:inherit;font-size:11px;line-height:1.3}
+#tabs button b{display:block;font-size:15px;font-weight:600}
+#tabs button[aria-pressed=true]{background:var(--pink)}
+.tools{display:flex;gap:8px;margin-top:10px;align-items:center;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:170px;padding:8px 14px;font:inherit;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:24px}
+#reset{border:0;background:none;color:var(--ink);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+main{max-width:980px;margin:0 auto;padding:14px}
+h2{display:inline-block;font-size:16px;background:var(--yellow);border:2px solid var(--ink);border-radius:20px;padding:3px 16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;padding-right:4px;margin-bottom:18px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:10px 12px 12px;box-shadow:4px 4px 0 var(--amber)}
+.card.done{background:#d9f5e4;box-shadow:4px 4px 0 var(--teal)}
+.card.last{box-shadow:4px 4px 0 var(--pink);outline:3px solid var(--pink)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.no{font-size:26px;font-weight:600}
+.top label{font-size:13px;cursor:pointer;padding:4px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.links a{display:block;text-align:center;text-decoration:none;color:var(--ink);background:var(--yellow);border:2px solid var(--ink);border-radius:10px;padding:8px 2px;font-weight:600}
+.links a.v{background:var(--pool)}
+.links a:active{transform:translate(2px,2px)}
+.links small{display:block;font-weight:400;font-size:11px}
+.empty{padding:30px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>CNN 美式片語 <span>280 則</span></h1>
+<div id="tabs"></div>
+<div class="tools">
+<input id="q" type="search" inputmode="numeric" placeholder="輸入 Track 號碼直接找（1–280）">
+<button id="reset">清除已上過記號</button>
+</div>
+</div></header>
+<main id="list"></main>
+<script>
+const BASE="https://qrcode.liveabc.com/book/a806a6ae-2aa1-4bdf-b610-7703560fc984/";
+const U=[["mmitrzlk","生活","Lifestyle","#d6336c"],["mmitsfa7","商業","Business","#1c5fa8"],["mmitspou","科技","Technology","#5f3dc4"],["mmitsy93","社群媒體","Social Media","#0b7285"],["mmitt7f2","健康","Health","#2b7a3d"],["mmittg93","環境","Environment","#5c7a0b"],["mmittqwv","政治","Politics","#a61e1e"],["mmittzmv","名人","Celebrities","#b35c00"]];
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let cur=load("cnn-unit",0),done=load("cnn-done",{}),last=load("cnn-last","");
+const $=s=>document.querySelector(s);
+function card(u,i){
+  const t=u*35+i,a=2*i-1,v=2*i,base=BASE+U[u][0]+"/";
+  return `<div class="card ${done[t]?"done":""} ${last==t?"last":""}" data-t="${t}" style="--t:${U[u][3]}">
+<div class="top"><span class="no">${i}</span><label><input type="checkbox" ${done[t]?"checked":""}> 已上過</label></div>
+<div class="links"><a href="${base+a}" target="_blank" rel="noopener">🎧 音檔<small>Track ${String(t).padStart(3,"0")}</small></a>
+<a class="v" href="${base+v}" target="_blank" rel="noopener">▶ 影片<small>CNN 影片 ${i}</small></a></div></div>`;
+}
+function section(u,nums){return `<h2>${U[u][2]} ${U[u][1]}</h2><div class="grid">${nums.map(i=>card(u,i)).join("")}</div>`}
+function render(){
+  const q=$("#q").value.replace(/\D/g,""),all=Array.from({length:35},(_,i)=>i+1);
+  $("#tabs").innerHTML=U.map((x,u)=>`<button style="--t:${x[3]}" data-u="${u}" aria-pressed="${!q&&u===cur}"><b>${x[1]}</b>${u*35+1}–${u*35+35}</button>`).join("");
+  if(!q){$("#list").innerHTML=section(cur,all);return}
+  const n=+q;
+  $("#list").innerHTML=(n>=1&&n<=280)?section(Math.floor((n-1)/35),[(n-1)%35+1]):'<p class="empty">Track 號碼是 1 到 280</p>';
+}
+$("#tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;cur=+b.dataset.u;save("cnn-unit",cur);$("#q").value="";render();scrollTo(0,0)};
+$("#q").oninput=render;
+$("#list").addEventListener("click",e=>{const a=e.target.closest("a");if(!a)return;const c=a.closest(".card");last=c.dataset.t;save("cnn-last",last);document.querySelectorAll(".card.last").forEach(x=>x.classList.remove("last"));c.classList.add("last")});
+$("#list").addEventListener("change",e=>{const c=e.target.closest(".card");done[c.dataset.t]=e.target.checked;save("cnn-done",done);c.classList.toggle("done",e.target.checked)});
+$("#reset").onclick=e=>{const b=e.target;if(b.dataset.sure){done={};save("cnn-done",done);delete b.dataset.sure;b.textContent="清除已上過記號";render()}else{b.dataset.sure=1;b.textContent="再按一次確定清除"}};
+render();
+</script>
+</body>
+</html>
